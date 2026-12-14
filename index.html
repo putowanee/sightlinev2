@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#09090b" />
+  <title>OSINT Workspace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    window.__createLucideIcon = function (name) {
+      return function LucideIcon(props) {
+        var className = props.className || '';
+        var size = props.size || 24;
+        var strokeWidth = props.strokeWidth || 2;
+        var rest = Object.assign({}, props);
+        delete rest.className;
+        delete rest.size;
+        delete rest.strokeWidth;
+
+        var iconData = window.lucide && window.lucide.icons && window.lucide.icons[name];
+        if (!iconData) {
+          return React.createElement('svg', Object.assign({ width: size, height: size, className: className }, rest));
+        }
+        return React.createElement(
+          'svg',
+          Object.assign(
+            {
+              xmlns: 'http://www.w3.org/2000/svg',
+              width: size,
+              height: size,
+              viewBox: '0 0 24 24',
+              fill: 'none',
+              stroke: 'currentColor',
+              strokeWidth: strokeWidth,
+              strokeLinecap: 'round',
+              strokeLinejoin: 'round',
+              className: className,
+            },
+            rest
+          ),
+          iconData.map(function (node, idx) {
+            return React.createElement(node[0], Object.assign({}, node[1], { key: idx }));
+          })
+        );
+      };
+    };
+  </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+  <div id="root"></div>
+  <script type="text/babel" src="./app.jsx"></script>
+</body>
+</html>
