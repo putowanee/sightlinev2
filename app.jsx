@@ -6667,7 +6667,7 @@ class WorkspaceErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-[100dvh] w-full bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
+        <div className="h-screen w-full bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
           <div className="max-w-sm w-full rounded-2xl bg-zinc-900 border border-red-500/40 p-5 space-y-4 shadow-2xl">
             <div className="flex items-center gap-2 text-red-400">
               <AlertTriangle className="w-5 h-5 shrink-0" />
